@@ -11,7 +11,7 @@ All notable changes to WasifCAD follow Semantic Versioning.
 - DCL settings dialog for boundary direction, chamfer detection, chamfer threshold, and angle measurements.
 - Multi-line result dialog displaying the description returned by the backend.
 - CUIx packaging utility (`cad/package_cuix.py`) for injecting the Wasif menu group, ribbon tab, panel, and command buttons into an AutoCAD-generated partial CUIx baseline.
-- Standalone Python desktop bridge (`bridge/src/wasif_bridge.py`) with Windows DPAPI credential storage, PID-checked exclusive IPC locking, atomic key-value serialization, escaped newline/backslash decoding, and throttled release-manifest checks.
+- Standalone Python desktop bridge (`bridge/src/wasif_bridge.py`) with Windows DPAPI credential storage, exclusive IPC locking, atomic key-value serialization, escaped newline/backslash decoding, and throttled release-manifest checks.
 - JSON-based backend response handling and validation.
 - Inno Setup installer (`installer/WasifCAD.iss`).
 - PowerShell installation and uninstallation scripts for AutoCAD profile configuration.
