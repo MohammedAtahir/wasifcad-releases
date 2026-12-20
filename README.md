@@ -1,49 +1,32 @@
-# Wasif CAD — Release Distribution
+# Wasif CAD (0.1.0)
 
-This repository is the public release-distribution channel for Wasif CAD. It is not the customer download page and does not contain application source code.
+**Current integration target:** AutoCAD 2027 for Windows.
 
-## Distribution architecture
+WasifCAD uses AutoLISP, DCL, an AutoCAD-generated partial CUIx, and file-based IPC through `startapp` to communicate with `WasifBridge.exe`.
 
-- Customer-facing website and download experience: Wasif on Anvil.
-- Stable update-manifest endpoint: Anvil, which retrieves or serves the release manifest.
-- Release binaries: GitHub Releases assets.
-- Integrity: SHA-256 verification of the exact installer bytes before installation.
+The implementation does not use .NET, ObjectARX, COM/ActiveX, `vlax-`, `vla-`, or `vlr-`.
 
-Customers should use Anvil links. Do not direct customers to this repository or GitHub Releases pages.
+Compatibility with other AutoCAD releases and AutoCAD LT has not yet been established and must be tested before being advertised.
 
-## Release assets
+## Release distribution
 
-Each versioned GitHub Release should contain:
-- `WasifCAD-Setup-X.Y.Z.exe`
-- `WasifCAD-Setup-X.Y.Z.sha256`
-- Release notes
+The intended customer-facing download and update experience is provided through Wasif on Anvil. Customers should use Anvil links; they should not need to browse this GitHub repository or GitHub Releases pages.
 
-Use a matching version tag, for example `v0.1.0`.
+GitHub Releases serve as the backend storage for versioned installer binaries. Anvil is intended to provide stable customer-facing download and update-manifest endpoints that direct WasifBridge to the appropriate release assets.
 
-## Manifest contract
+The release pipeline uses SHA-256 to verify the downloaded installer before it is accepted. The manifest must identify the exact published installer URL, release-notes URL, version, minimum supported version, SHA-256 digest, and publication date.
 
-The stable manifest should contain:
-- `product_id`
-- `latest_version`
-- `min_supported_version`
-- `installer_url`
-- `release_notes_url`
-- `sha256` — lowercase SHA-256 hex digest of the exact installer
-- `published_at` — UTC date in `YYYY-MM-DD` format
+**Important:** The Anvil endpoints and GitHub Release assets must be configured and verified before a public release is announced. Do not publish placeholder URLs or hashes.
 
-Never publish placeholder hashes, URLs, or a manifest pointing to an unpublished asset.
+## Release artifacts
 
-## Release checklist
+Each published version should include:
 
-1. Build and test the installer.
-2. Calculate SHA-256 from the final installer.
-3. Publish a GitHub Release with the matching version tag.
-4. Upload the installer, checksum, and release notes.
-5. Update the manifest with the exact asset URL and digest.
-6. Verify public manifest and asset access.
-7. Verify the Anvil download endpoint redirects to the intended installer.
-8. Test clean installation and in-app update before announcing the release.
+- `WasifCAD-Setup-X.Y.Z.exe` — Windows installer.
+- `WasifCAD-Setup-X.Y.Z.sha256` — SHA-256 checksum for the exact installer.
+- Release notes / changelog.
+- `manifest.json` — release metadata consumed by WasifBridge through the stable update endpoint.
 
-## Customer experience
+Use a matching Git tag, for example `v0.1.0`.
 
-GitHub is an implementation detail of the distribution pipeline. Product pages, documentation, emails, and in-app buttons must point to Anvil, not to this repository or GitHub Releases.
+See [CHANGELOG.md](CHANGELOG.md) for the version history and [manifest.schema.json](manifest.schema.json) for the manifest contract.
